@@ -31,6 +31,9 @@ jobs:
     strategy:
       matrix:
         arch: [x64, arm64]
+        # ligero: needs the .NET 10 Desktop Runtime installed (small download).
+        # portable: carries its own .NET runtime, runs on any Windows 10/11 PC without installing anything.
+        flavor: [ligero, portable]
 
     steps:
       - uses: actions/checkout@v4
@@ -42,9 +45,10 @@ jobs:
       - name: Publish
         shell: pwsh
         run: |
-          $out = "publish/OptiMouse-${{ matrix.arch }}"
+          $out = "publish/OptiMouse-${{ matrix.arch }}-${{ matrix.flavor }}"
+          $selfContained = if ('${{ matrix.flavor }}' -eq 'portable') { 'true' } else { 'false' }
           foreach ($project in 'src/OptiMouse/OptiMouse.csproj', 'src/OptiMouse.Helper/OptiMouse.Helper.csproj') {
-            dotnet publish $project -c Release -r win-${{ matrix.arch }} --self-contained false `
+            dotnet publish $project -c Release -r win-${{ matrix.arch }} --self-contained $selfContained `
               -p:Platform=${{ matrix.arch }} -o $out
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
@@ -54,6 +58,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: OptiMouse-${{ matrix.arch }}
-          path: publish/OptiMouse-${{ matrix.arch }}
+          name: OptiMouse-${{ matrix.arch }}-${{ matrix.flavor }}
+          path: publish/OptiMouse-${{ matrix.arch }}-${{ matrix.flavor }}
           retention-days: 14

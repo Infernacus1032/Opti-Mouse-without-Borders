@@ -74,6 +74,13 @@ namespace MouseWithoutBorders
         {
             InitializeComponent();
             Text = Setting.Values.MyID;
+
+            // OptiMouse: there is no PowerToys runner to launch us, so offer auto-start.
+            if (!Common.RunOnLogonDesktop && !Common.RunOnScrSaverDesktop)
+            {
+                OptiMouse.AutoStart.EnsureConfigured();
+                OptiMouse.AutoStart.AddMenuItem(MainMenu);
+            }
             NotifyIcon.BalloonTipText = Application.ProductName;
             NotifyIcon.BalloonTipTitle = Application.ProductName;
             menuGenDumpFile.Visible = true;
