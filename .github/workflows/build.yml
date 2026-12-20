@@ -1,0 +1,59 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'OptiMouse.sln'
+      - 'global.json'
+      - '.github/workflows/build.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'OptiMouse.sln'
+      - 'global.json'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+# A newer push cancels the build still running for the same branch.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        arch: [x64, arm64]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          $out = "publish/OptiMouse-${{ matrix.arch }}"
+          foreach ($project in 'src/OptiMouse/OptiMouse.csproj', 'src/OptiMouse.Helper/OptiMouse.Helper.csproj') {
+            dotnet publish $project -c Release -r win-${{ matrix.arch }} --self-contained false `
+              -p:Platform=${{ matrix.arch }} -o $out
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Copy-Item LICENSE, README.md $out
+          "Size of the published folder:"
+          "{0:N1} MB" -f ((Get-ChildItem $out -Recurse | Measure-Object Length -Sum).Sum / 1MB)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OptiMouse-${{ matrix.arch }}
+          path: publish/OptiMouse-${{ matrix.arch }}
+          retention-days: 14

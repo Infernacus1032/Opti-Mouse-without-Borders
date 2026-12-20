@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <AssemblyName>OptiMouse.Helper</AssemblyName>
+    <RootNamespace>MouseWithoutBordersHelper</RootNamespace>
+    <ApplicationIcon>..\OptiMouse\Logo.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <DisableWinExeOutputInference>true</DisableWinExeOutputInference>
+    <DefineConstants>$(DefineConstants);MM_HELPER;TRACE;SHOW_ON_WINLOGON;CODE_ANALYSIS;CUSTOMIZE_LOGON_SCREEN</DefineConstants>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\OptiMouse\Class\ClipboardHelperIpc.cs" Link="Shared\ClipboardHelperIpc.cs" />
+    <Compile Include="..\OptiMouse\Class\IClipboardHelper.cs" Link="Shared\IClipboardHelper.cs" />
+    <Compile Include="..\OptiMouse\Class\IpcChannel.cs" Link="Shared\IpcChannel.cs" />
+    <Compile Include="..\OptiMouse\Core\IpcChannelHelper.cs" Link="Shared\IpcChannelHelper.cs" />
+    <Compile Include="..\Compat\Settings\NamedPipePeerVerification.cs" Link="Compat\NamedPipePeerVerification.cs" />
+    <Compile Include="..\Compat\Settings\MouseWithoutBordersIpc.cs" Link="Compat\MouseWithoutBordersIpc.cs" />
+    <Compile Include="..\Compat\Shims\AppPaths.cs" Link="Compat\AppPaths.cs" />
+    <Compile Include="..\Compat\Shims\ManagedCommon.cs" Link="Compat\ManagedCommon.cs" />
+    <Compile Include="..\Compat\Shims\PowerToysStubs.cs" Link="Compat\PowerToysStubs.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="StreamJsonRpc" Version="2.21.69" />
+    <PackageReference Include="MessagePack" Version="3.1.9" />
+  </ItemGroup>
+</Project>

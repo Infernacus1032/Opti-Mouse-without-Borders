@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Product>OptiMouse</Product>
+    <Company>OptiMouse contributors</Company>
+    <Copyright>Copyright (c) Microsoft Corporation; OptiMouse contributors. MIT license.</Copyright>
+    <Description>Lightweight standalone build of Mouse Without Borders.</Description>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+</Project>
